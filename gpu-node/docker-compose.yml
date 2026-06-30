@@ -1,0 +1,26 @@
+# This file creates a container which monitors a GPU machine specs
+services:
+  # GPU Sensor
+  gpu-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:3.3.5-3.4.0-ubuntu22.04
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    network_mode: "host"
+    restart: always
+
+  # CPU/Storage/RAM Sensor
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:latest
+    container_name: node_exporter
+    command:
+      - '--path.rootfs=/host'
+    network_mode: "host"
+    pid: "host"
+    restart: always
+    volumes:
+      - '/:/host:ro,rpartitioning'
