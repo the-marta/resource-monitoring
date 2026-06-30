@@ -2623,8 +2623,8 @@
       "spec": {
         "allowCustomValue": true,
         "current": {
-          "text": "6000ada",
-          "value": "6000ada"
+          "text": "node",
+          "value": "node"
         },
         "definition": "label_values(node_uname_info{job=\"$job\"}, nodename)",
         "hide": "dontHide",
@@ -2657,8 +2657,8 @@
       "spec": {
         "allowCustomValue": true,
         "current": {
-          "text": "100.110.51.12",
-          "value": "100.110.51.12"
+          "text": "ip_address",
+          "value": "ip_address"
         },
         "definition": "label_values(node_uname_info{nodename=\"$nodename\"},instance)",
         "hide": "hideVariable",
